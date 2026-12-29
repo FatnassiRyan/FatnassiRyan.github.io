@@ -337,3 +337,13 @@ h1{font-size:clamp(43px,5.1vw,75px);line-height:1.02;letter-spacing:-.052em;font
  .reveal-ready{opacity:1!important;transform:none!important;transition:none!important}
  .timeline-item:not(:last-child)::after{background-size:100% 100%,100% 100%;transition:none!important}
 }
+
+/* Motion update: lightweight conceptual canvases, with original artwork as a fallback. */
+.project-cover{position:relative;overflow:hidden}
+.project-cover canvas{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.certificate-gallery-stage{overflow:hidden;padding-inline:8px;touch-action:pan-y}
+.certificate-center,.certificate-side{transform-origin:center;will-change:auto}
+.certificate-gallery-stage.is-sliding .certificate-center,
+.certificate-gallery-stage.is-sliding .certificate-side{will-change:transform,opacity}
+.certificate-gallery-stage .certificate-ghost{position:absolute;pointer-events:none;object-fit:contain;display:block;z-index:3;max-width:none;border-radius:9px;box-shadow:0 12px 24px #02071164}
+@media(max-width:760px){.certificate-gallery-stage{padding-inline:3px}}
